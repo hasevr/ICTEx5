@@ -35,16 +35,17 @@ BRIDGE,
 AGY_MD,
 AGY_LINK,
 md("""## 手で書き込む・設定する・出力を見る(AI を使わない場合)
-AI は同じコマンドを自分で使います。`10.0.1.23` は自分の Raspberry Pi の IP アドレスに置き換えてください。"""),
+AI は同じコマンドを自分で使います。`<パスワード>` は実験室のホワイトボードにある 2.4 GHz の無線LAN のパスワード、`10.0.21.23` は自分の Raspberry Pi の IP アドレスに置き換えてください。"""),
 code("""!esp flash /content/work/HttpHaptic
-!esp send "server 10.0.1.23:50000\\n"
+!esp send "wifi VDC-EX5-2G <パスワード>\\n"
+!esp send "server 10.0.21.23:50000\\n"
 !esp log --since-flash -n 30"""),
 md("""## Raspberry Pi のサーバのプログラムを PC にダウンロードする
 最初のサンプルも、AI が書き換えた後も、下のセルで `/content/work/server/app.py` を PC にダウンロードし、
-PC の PowerShell(Mac は ターミナル)で Raspberry Pi に送ります(`10.0.1.23` は Raspberry Pi の画面に出た IP アドレス)。
+PC の PowerShell(Mac は ターミナル)で Raspberry Pi に送ります(`10.0.21.23` は Raspberry Pi の画面に出た IP アドレス)。
 ```
 cd ~/Downloads
-scp app.py pi@10.0.1.23:
+scp app.py pi@10.0.21.23:
 ```"""),
 code("""from google.colab import files
 files.download('/content/work/server/app.py')"""),

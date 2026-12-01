@@ -33,7 +33,7 @@ Colab の VM は、しばらく操作しないと切れ、時間がたつとリ�
 - ZIP には、`/content/work` の中の自分たちのファイル(ソース、`sdkconfig`、`PROJECT.md` など)が入ります。ビルドの結果は入りません(次回ビルドし直します)。
 - 作業の途中でも、区切りのよいところでダウンロードしておくと安心です。
 - Raspberry Pi の上のファイルは SD カードに残ります。ただし SD カードを書き直すと消えるので、大事なものは `scp` で PC にコピーしておきます
-  (`scp pi@10.0.1.23:app.py .`)。
+  (`scp pi@10.0.21.23:app.py .`)。
 
 ## グループでの分担とファイルの受け渡し
 
@@ -70,7 +70,7 @@ Raspberry Pi がインターネットに出られないことがあります)。
 
 {: .note }
 Raspberry Pi を有線LAN でなく無線LAN につなぎたいときは、Raspberry Pi で
-`sudo nmcli dev wifi connect ICT_EX5_2G password embedded` とします。無線LAN の同時接続数には限りがあるので、ESP32 を優先し、
+`sudo nmcli dev wifi connect VDC-EX5-2G password <パスワード>` とします(パスワードは実験室のホワイトボード)。無線LAN の同時接続数には限りがあるので、ESP32 を優先し、
 必要なときだけにしてください。
 
 ## 外部のサービス

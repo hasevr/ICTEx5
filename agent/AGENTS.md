@@ -44,8 +44,8 @@
 
 ## 協調動作実験(HttpHaptic と Raspberry Pi のサーバ)
 
-- 構成: ESP32(実験室の無線LAN `ICT_EX5_2G`、2.4 GHz)→ HTTP GET `/getadc?ADC=..&TIME=..` →
-  Raspberry Pi(有線LAN、`app.py`、ポート 50000)。サーバの応答 JSON の `"freq"` で ESP32 の振動の周波数が変わる。
+- 構成: ESP32(実験室の無線LAN `VDC-EX5-2G`、2.4 GHz)→ HTTP GET `/getadc?ADC=..&TIME=..` →
+  Raspberry Pi(有線LAN、`app.py`、ポート 50000。有線と無線は同じサブネット 10.0.21.x)。サーバの応答 JSON の `"freq"` で ESP32 の振動の周波数が変わる。
 - **あなた(Colab)は Raspberry Pi にも実験室のネットワークにも届かない。** `app.py` を書き換えたら、学生に
   ノートブックのセルでダウンロードして `scp app.py pi@<Raspberry Pi の IP アドレス>:` で送り、
   Raspberry Pi で `python3 app.py` を起動し直すよう頼む。サーバの出力やブラウザの表示は学生に聞く。
@@ -53,8 +53,8 @@
   入っているので使ってもよいが、**pip での新しいライブラリのインストールを前提にしない**(Raspberry Pi はインターネットにつながっていないことがある)。
   グラフはブラウザ側(Chart.js)で描いている。
 - HttpHaptic の設定はシリアルのコマンドで変え、NVS に保存される: `server HOST:PORT`、`interval MS`、
-  `wifi SSID PASSWORD`、`show`。`esp send "server 10.0.1.23:50000\n"` のように改行を付けて送る。
-  Raspberry Pi の IP アドレスを main.c に書き込まない。
+  `wifi SSID PASSWORD`、`show`。`esp send "server 10.0.21.23:50000\n"` のように改行を付けて送る。
+  Raspberry Pi の IP アドレスや無線LAN のパスワードを main.c に書き込まない(無線LAN は学生が `wifi VDC-EX5-2G <パスワード>` で設定する)。
 - 触覚提示の処理(hapticTask)はコア1で 1 kHz。通信の処理を hapticTask の中に入れない。値を貯めて送るなら、
   hapticTask からはリングバッファなどに書くだけにし、送るのは別のタスクで行う。
 - 通信の速さ・遅れは、`esp log` の `rtt` とサーバ側の記録で学生が測る。推測の数値を事実のように報告しない。

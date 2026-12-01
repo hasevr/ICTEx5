@@ -5,11 +5,11 @@
  *     GET /getadc?ADC=1975&TIME=12.345
  * - サーバの応答(JSON)に "freq": 数値 があれば、その周波数で振動させる(0 なら、押すたびに周波数を切り替える)。
  * - 無線LAN とサーバの宛先は、シリアルのコマンドで変えられ、ESP32 の不揮発メモリ(NVS)に保存される。
- *     server 10.0.1.23:50000      サーバ(Raspberry Pi の IP アドレスとポート)
+ *     server 10.0.21.23:50000      サーバ(Raspberry Pi の IP アドレスとポート)
  *     interval 200                送る間隔 [ms]
  *     wifi SSID PASSWORD          無線LAN(保存して再起動)
  *     show                        設定の表示
- *   Colab からは  esp send "server 10.0.1.23:50000\n"  のように送る。
+ *   Colab からは  esp send "server 10.0.21.23:50000\n"  のように送る。
  *
  * ピン割り当ては ActiveHaptic と同じ(力センサ IO34 = ADC1 チャンネル6、TB6612FNG: IO5 = AIN1、IO17 = AIN2、IO16 = PWMA)。
  *
@@ -171,7 +171,7 @@ static void httpTask(void *arg){
         if (!(xEventGroupGetBits(wifiEvents) & WIFI_CONNECTED)) continue;
         if (!cfgServer[0]){
             static int warned = 0;
-            if (!warned++) printf("Server is not set. Send e.g. 'server 10.0.1.23:50000'\r\n");
+            if (!warned++) printf("Server is not set. Send e.g. 'server 10.0.21.23:50000'\r\n");
             continue;
         }
         snprintf(url, sizeof(url), "http://%s/getadc?ADC=%d&TIME=%.3f", cfgServer, adValue, timeReadAdc);

@@ -27,7 +27,7 @@ ESP32 (HttpHaptic)                      Raspberry Pi (app.py, :50000)
    |-- GET /getadc?ADC=1975&TIME=12.3 ---->|  記録する
    |<----- {"adc": 1975, "freq": 200} -----|  周波数を返す
    |                                       |
- Wi-Fi: ICT_EX5_2G                   有線LAN(ハブ)
+ Wi-Fi: VDC-EX5-2G                   有線LAN(有線ポート1)
                                            |
                          PC のブラウザ ----+  グラフ・周波数の入力
 ```

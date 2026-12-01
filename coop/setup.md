@@ -15,7 +15,8 @@ nav_order: 1
 ## 0. 回路と PC
 
 - 回路は触覚提示実験のもの(力センサ・モータ)をそのまま使います。
-- PC は実験室の無線LAN に、**なるべく `ICT_EX5_5G`** でつないでください(ESP32 は 2.4 GHz の `ICT_EX5_2G` にしかつながらないので、2.4 GHz を空けておくため)。ESP32 と Raspberry Pi と同じネットワークにいないと、
+- PC は実験室の無線LAN に、**なるべく `VDC-EX5-5G`** でつないでください(ESP32 は 2.4 GHz の `VDC-EX5-2G` にしかつながらないので、2.4 GHz を空けておくため)。
+  無線LAN のパスワードは実験室のホワイトボードに書いてあります。ESP32 と Raspberry Pi と同じネットワークにいないと、
   Raspberry Pi のページを開けません。
 
 ## 1. Colab のノートブックを実行する
@@ -64,21 +65,21 @@ Raspberry Pi Imager で書き込んでもかまいません。その場合は OS
 
 ## 3. Raspberry Pi を起動して、画面で IP アドレスを確かめ、SSH でつなぐ
 
-1. **ディスプレイ**(実験室のもの)を HDMI-DVI ケーブルで、**LAN ケーブル**を机のハブに、それぞれ Raspberry Pi につなぐ。
+1. **ディスプレイ**(実験室のもの)を HDMI-DVI ケーブルで、**LAN ケーブル**を情報コンセントの**有線ポート1**(一番上、オレンジ色のケーブル)に、それぞれ Raspberry Pi につなぐ。
    ディスプレイの入力を Raspberry Pi に切り替える。**電源を入れる前につなぐ**こと(後からつなぐと画面が出ないことがあります)。
 2. **電源**をつなぐ。キットの **5 V 3 A の USB 電源**と Micro USB ケーブルを使います(PC の USB からでは電流が足りず、不安定になります)。
 3. 初回の起動は 3〜5 分かかります(途中で一度再起動することがあります)。しばらくすると、画面に次のように表示されます。
    ```
      ICTEx5 Raspberry Pi
-     IP address : 10.0.1.23
+     IP address : 10.0.21.23
      Host name  : ictex5-a1b2
-     Connect from your PC:  ssh pi@10.0.1.23
+     Connect from your PC:  ssh pi@10.0.21.23
    ```
    この **IP アドレス**を、以後のすべて(SSH、ファイルの転送、ブラウザ、ESP32 の宛先)で使います。メモしておいてください。
    IP アドレスは毎回同じとは限りません。次回も、起動したら画面で確かめます。キーボードは要りません。
 4. PC の **PowerShell**(Windows)か **ターミナル**(Mac)で SSH でログインする。パスワードは実験室で案内します。
    ```
-   ssh pi@10.0.1.23
+   ssh pi@10.0.21.23
    ```
    初回は `Are you sure you want to continue connecting (yes/no)?` と聞かれるので `yes` と入力します。
 
@@ -88,7 +89,7 @@ Raspberry Pi Imager で書き込んでもかまいません。その場合は OS
 IP アドレスは使い回されるので、誰にでも起こります。次のコマンドで古い鍵を消してから、もう一度 `ssh` してください
 (Windows の PowerShell でも Mac でも同じです)。
 ```
-ssh-keygen -R 10.0.1.23
+ssh-keygen -R 10.0.21.23
 ```
 
 {: .note }
@@ -105,7 +106,7 @@ PC から `scp` で Raspberry Pi に送って起動します。AI が書き換�
 2. PC の PowerShell(Mac は ターミナル)で、ダウンロードのフォルダに移って Raspberry Pi に送る。
    ```
    cd ~/Downloads
-   scp app.py pi@10.0.1.23:
+   scp app.py pi@10.0.21.23:
    ```
    (最後の `:` を忘れないこと。Raspberry Pi のホームフォルダに送られます)
 3. SSH でログインした Raspberry Pi で起動する。
@@ -116,7 +117,7 @@ PC から `scp` で Raspberry Pi に送って起動します。AI が書き換�
 `Running on http://...:50000` と出たら、PC のブラウザで次を開きます。
 
 ```
-http://10.0.1.23:50000/
+http://10.0.21.23:50000/
 ```
 
 「ESP32 から届いた力センサの値」というページが出れば成功です(まだ何も届いていないので、グラフは空です)。
@@ -126,26 +127,27 @@ http://10.0.1.23:50000/
 サーバのプログラムは [`server/app.py`](https://github.com/hasevr/ICTEx5/blob/main/server/app.py) です。
 ESP32 から値を受け取る `/getadc`、グラフのページ `/`、周波数を設定する `/freq`、記録を CSV で返す `/data.csv` があります。
 
-## 5. ESP32 に HttpHaptic を書き込んで、サーバの宛先を設定する
+## 5. ESP32 に HttpHaptic を書き込んで、無線LAN とサーバの宛先を設定する
 
-ノートブックの「手で書き込む・設定する・出力を見る」のセル、または AI に頼んで、次の3つを行います
-(`10.0.1.23` は 3. で画面に出た IP アドレスに置き換える)。
+ノートブックの「手で書き込む・設定する・出力を見る」のセル、または AI に頼んで、次の4つを行います
+(`<パスワード>` は実験室のホワイトボードにある 2.4 GHz の無線LAN のパスワード、`10.0.21.23` は 3. で画面に出た IP アドレスに置き換える)。
 
 ```
 esp flash /content/work/HttpHaptic
-esp send "server 10.0.1.23:50000\n"
+esp send "wifi VDC-EX5-2G <パスワード>\n"
+esp send "server 10.0.21.23:50000\n"
 esp log -n 30
 ```
 
 `esp log` に次のような行が出れば、ESP32 から Raspberry Pi に届いています。
 
 ```
-I (5123) main: Wi-Fi connected, my IP: 10.0.2.45
+I (5123) main: Wi-Fi connected, my IP: 10.0.21.45
 I (6201) HTTP: status=200 rtt=12.3 ms ADC=1934 resp={"adc":1934,"freq":0.0}
 ```
 
-- サーバの宛先は ESP32 の中に保存されるので、書き込み直しても設定し直す必要はありません(`show` で確認できます)。
-- 無線LAN は `ICT_EX5_2G`(2.4 GHz)につながります。ESP32 は 5 GHz の無線LAN には接続できません。
+- 無線LAN の設定とサーバの宛先は ESP32 の中に保存されるので、書き込み直しても設定し直す必要はありません(`show` で確認できます)。
+- 無線LAN は `VDC-EX5-2G`(2.4 GHz)につながります。ESP32 は 5 GHz の無線LAN には接続できません。
 
 ## 6. 動作を確かめる
 
@@ -162,12 +164,12 @@ I (6201) HTTP: status=200 rtt=12.3 ms ADC=1934 resp={"adc":1934,"freq":0.0}
 |---|---|
 | `esp log` に `Server is not set` | 5. の `server` コマンドを送ったか |
 | `HTTP failed: ESP_ERR_HTTP_CONNECT` | IP アドレスとポート(`:50000`)が正しいか。Raspberry Pi でサーバ(`app.py`)が動いているか |
-| `Wi-Fi disconnected, retrying` が続く | 無線LAN の名前とパスワード(`show` で確認)。別の無線LAN にするときは `esp send "wifi 名前 パスワード\n"` |
+| `Wi-Fi disconnected, retrying` が続く | 5. の `wifi` コマンドを送ったか。無線LAN の名前(`VDC-EX5-2G`)とパスワード(`show` で確認)。別の無線LAN にするときは `esp send "wifi 名前 パスワード\n"` |
 | ブラウザでページが開かない | PC が実験室の無線LAN につながっているか。URL の IP アドレスとポート(`:50000`)が正しいか |
 | サーバに `Address already in use` | 前の `app.py` が動いたまま。`pkill -f app.py` で止めてから起動し直す |
 | `ssh` で `REMOTE HOST IDENTIFICATION HAS CHANGED!` | 古い鍵が残っている。`ssh-keygen -R <IP アドレス>` で消してから、もう一度 `ssh`(上の 3. の注意) |
 | `ssh` で `Connection refused` | 初回の起動の設定がまだ終わっていない。1〜2分待ってから試す。画面に IP アドレスが出てからつなぐ |
-| 画面の IP address が空のまま | LAN ケーブルがハブにつながっているか。ハブの電源。ケーブルを挿し直して1分待つ |
+| 画面の IP address が空のまま | LAN ケーブルが情報コンセントの有線ポート1(一番上、オレンジ)につながっているか。ケーブルを挿し直して1分待つ |
 | 画面に何も出ない | 電源を入れる前にディスプレイをつないだか。ディスプレイの入力の切り替え。電源を抜いて挿し直す |
 
 実験が終わったら、Raspberry Pi で `sudo shutdown now` を実行し、20 秒ほど待ってから電源を抜いてください。
