@@ -7,7 +7,7 @@ nav_order: 1
 # 開発の進め方(AI・Colab・作業の保存)
 {: .no_toc }
 
-開発環境は前の2回と同じ Colab です。ただし IoT 設計制作実験は **3回にまたがる**ので、
+開発環境は触覚提示実験・協調動作実験と同じ Colab です。ただし IoT 設計制作実験は **第4・6・7回の3回にまたがる**ので、
 Colab に作業を残しておけないことと、AI の無料枠に週ごとの上限があることに気をつけます。
 
 1. TOC
@@ -19,8 +19,8 @@ Colab に作業を残しておけないことと、AI の無料枠に週ごと�
 
    [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hasevr/ICTEx5/blob/main/notebooks/iot.ipynb)
 
-2. 2回目以降は「**前回の作業を戻す**」のセルで、前回ダウンロードした ZIP をアップロードする。
-   1回目は「新しいプロジェクトを作る」のセルで、サンプルをコピーして始める。
+2. 2回目(第6回)以降は「**前回の作業を戻す**」のセルで、前回ダウンロードした ZIP をアップロードする。
+   1回目(第4回)は「新しいプロジェクトを作る」のセルで、サンプルをコピーして始める。
 3. 「▶ ESP32 ブリッジを開く」を Chrome / Edge の新しいタブで開き、ESP32 をつないで「ESP32 に接続」。
 4. 左下の「ターミナル」で `cd /content/work && agy`。最初の依頼には「**AGENTS.md と PROJECT.md を読んでから**」と添える。
 
