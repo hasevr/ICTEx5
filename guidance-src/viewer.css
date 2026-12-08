@@ -1,0 +1,19 @@
+/* the viewer: one slide at a time, scaled to the window with CSS alone (--u = one design px).
+   Without scripts all slides are stacked and fit the width. */
+html,body{margin:0;background:#0d1626}
+:root{--u:calc(100vw / 1920)}
+body{overflow-x:hidden}
+#stage{width:calc(1920*var(--u));margin:0 auto}
+section{position:relative;width:calc(1920*var(--u));height:calc(1080*var(--u));box-sizing:border-box;margin:0 0 calc(24*var(--u));overflow:hidden}
+section aside{display:none}
+html.js{--u:min(calc(100vw / 1920),calc(100vh / 1080))}
+@supports (height:100dvh){html.js{--u:min(calc(100vw / 1920),calc(100dvh / 1080))}}
+html.js,html.js body{height:100%;overflow:hidden}
+html.js #stage{position:absolute;left:50%;top:50%;height:calc(1080*var(--u));transform:translate(-50%,-50%)}
+html.js section{position:absolute;inset:0;margin:0;display:none}
+html.js section.on{display:flex}
+html.check section{display:flex!important;position:relative!important;inset:auto!important}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:#fbfaf5;color:#1d2236;font:16px/1.6 'Noto Sans JP',sans-serif;padding:12px 20px;display:none}
+#hint{position:fixed;right:12px;bottom:8px;color:#8890aa;font:13px sans-serif;display:none}
+html.js #hint{display:block}
+html.video #hint{display:none}
