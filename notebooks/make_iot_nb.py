@@ -30,7 +30,7 @@ EOF
 chmod +x /usr/local/bin/xdg-open
 echo "サンプル: ictex5/firmware/ の HttpHaptic(無線LAN + HTTP)、Mpu9250(9 軸センサ)、I2SHaptic(D 級アンプ)、ictex5/server/app.py(Raspberry Pi のサーバ)"
 ls /content/work"""),
-md("""## 前回の作業を戻す(2回目以降)
+md("""## 前回の作業を戻す(第6回以降)
 前回の最後にダウンロードした `iot-work-....zip` を選ぶ。"""),
 code("""from google.colab import files
 import zipfile, io
@@ -39,7 +39,7 @@ for name, data in up.items():
     zipfile.ZipFile(io.BytesIO(data)).extractall('/content/work')
     print(name, 'を /content/work に戻しました')
 !ls /content/work"""),
-md("""## 新しいプロジェクトを作る(1回目)
+md("""## 新しいプロジェクトを作る(第4回)
 サンプルをコピーして始めるのが簡単です(名前は自由に。下の例は `myiot`)。AI に「HttpHaptic をもとに `myiot` を作って」と頼んでもかまいません。"""),
 code("""!test -d /content/work/myiot || cp -r /content/work/ictex5/firmware/HttpHaptic /content/work/myiot; ls /content/work/myiot
 !idf.py -C /content/work/myiot build 2>&1 | tail -3"""),
