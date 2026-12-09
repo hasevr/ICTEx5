@@ -72,6 +72,16 @@ cat > /usr/local/bin/xdg-open <<'EOF'
 echo "$1" > /content/agy_url.txt
 EOF
 chmod +x /usr/local/bin/xdg-open
+# agy の既定のモデルを、枠の減りが少ない「Gemini 4 Hydrogen (Medium)」にする(既定の High は推論が重く、週の枠を早く使い切る)。
+# すでに自分で /model を選んでいれば、それを残す
+mkdir -p /root/.gemini/antigravity-cli
+python3 - <<'PY'
+import json, os
+p = '/root/.gemini/antigravity-cli/settings.json'
+s = json.load(open(p)) if os.path.exists(p) else {}
+s.setdefault('model', 'Gemini 4 Hydrogen (Medium)')
+json.dump(s, open(p, 'w'), indent=2, ensure_ascii=False)
+PY
 ls /content/work"""),
 code("""# 3. 試しに ActiveHaptic をビルドする
 !idf.py -C /content/work/ActiveHaptic build 2>&1 | tail -3"""),

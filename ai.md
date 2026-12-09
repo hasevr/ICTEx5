@@ -27,23 +27,20 @@ Antigravity CLI はコマンドを実行する前に「Run this command?」と**
 
 ## 無料枠と、自分で書くこと
 
-Antigravity CLI は、大学のアカウントでは **Gemini のモデルを無料で**使えます(Claude などのモデルは無料では使えません)。
+Antigravity CLI を無料(Antigravity Starter Quota)で使えるモデルは、**Gemini 4 Hydrogen だけ**です
+(Gemini 4 Carbon・Neon、Claude Opus・Sonnet は有料のプランが要ります)。
 無料枠には**1週間ごとの上限**があり、残りは `agy` の中で `/usage` で確認できます。
-試しに授業1回ぶんの作業(ビルドと説明、コマンドの追加、柔らかさの調整、エラーの修正、センサの追加)を
-全部 AI に任せたところ、Gemini 3.8 Flash(High)で**週の枠の約3割**を使いました。
+枠は、使ったトークンの量に応じて減ります。短い依頼、軽い推論ほど長持ちします。
 
-### モデルと推論の強さ(エフォート)の選び方
+### 推論の強さ(エフォート)を下げて使う
 
-重いモデル・強い推論ほど1回の依頼で枠を多く使います。実験の作業なら、**軽めの設定で十分**です。
+Gemini 4 Hydrogen は、推論の強さを low・medium・high・xhigh から選べます。**agy の既定は high で、枠の減りが速い**ので、
+実験のノートブックは **medium** で始まるようにしてあります(画面の右下に `Gemini 4 Hydrogen · medium` と出ます)。
 
-- 起動するときに指定する(勧める設定):
-  ```
-  cd /content/work && agy --model gemini-3.8-flash-medium
-  ```
-  簡単な依頼が多いなら `gemini-3.8-flash-low`、難しいエラーで行き詰まったときだけ `gemini-3.8-flash-high` に上げる。
-- 使っている途中で変える: `/model`(選んだモデルは次に起動したときも使われる)。推論の強さは `--effort low|medium|high`(起動時)や `/effort`(途中)でも変えられます。
-- 使えるモデルの一覧: `agy models`。名前は変わることがあるので、上の名前が無ければ一覧から Gemini の Flash を選ぶ。
-- **Pro や、名前に high・max が付く設定は枠の減りが速い**ので、必要なときだけにする。
+- 推論の強さを変える: `agy` の中で `/effort`(←→で選んで Enter)。`/model` の画面でも ←→ で変えられ、選んだものは次に起動したときも使われます。
+- 起動するときに指定する: `cd /content/work && agy --model gemini-4-hydrogen-low`(medium・high・xhigh も同様)
+- 目安: 簡単な説明や小さな変更は **low**、ふつうは **medium**、難しいエラーで行き詰まったときだけ **high**。xhigh は使わない。
+- 同じ質問で比べたところ、high は low の約4.5倍の推論トークンを使いました(2026-12-09、短い質問1つ)。
 
 ### 枠を使い切ったら
 
